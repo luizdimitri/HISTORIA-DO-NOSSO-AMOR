@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Álbum de Amor - Dimitri & Maria Eduarda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-pink: #ffe4ec;
+            --pink-light: #fff0f5;
+            --pink-main: #ff4d8d;
+            --pink-dark: #c9184a;
+            --blue-royal: #1d4ed8;
+            --blue-vibrant: #2563eb;
+            --blue-light: #dbeafe;
+            --gold: #f59e0b;
+            --text-dark: #2b2d42;
+            --page-bg: #fffcfd;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #ffd1df 0%, #ffb3c6 100%);
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 15px;
+        }
+
+        /* Lacinhos rosas flutuando no fundo */
+        .bows-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bow-bg {
+            position: absolute;
+            font-size: 28px;
+            opacity: 0.45;
+            animation: floatBow 8s ease-in-out infinite;
+            filter: drop-shadow(0 2px 4px rgba(255, 77, 141, 0.3));
+        }
+
+        @keyframes floatBow {
+            0%, 100% { transform: translateY(0) rotate(-8deg); }
+            50% { transform: translateY(-18px) rotate(8deg); }
+        }
+
+        /* Container principal do Livro */
+        .book-wrapper {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 720px;
+            margin: auto;
+        }
+
+        /* CAPA DO LIVRO (Rosa com Azul bem chamativo) */
+        .book-cover {
+            background: linear-gradient(135deg, var(--pink-main) 0%, #ff1e6e 48%, var(--blue-royal) 52%, #0f296e 100%);
+            border-radius: 12px 24px 24px 12px;
+            padding: 45px 30px;
+            text-align: center;
+            color: white;
+            box-shadow: 
+                -12px 0 0 #0a1d52,
+                -16px 15px 35px rgba(0, 0, 0, 0.3),
+                inset 0 0 0 4px rgba(255, 255, 255, 0.35);
+            border: 3px solid #fff;
+            position: relative;
+            transition: all 0.5s ease;
+        }
+
+        .book-cover::before {
+            content: "🎀";
+            font-size: 52px;
+            display: block;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25));
+        }
+
+        .cover-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(6px);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            border: 1px solid rgba(255,255,255,0.5);
+            margin-bottom: 18px;
+        }
+
+        .book-cover h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.4rem;
+            line-height: 1.1;
+            margin-bottom: 12px;
+            text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.35);
+        }
+
+        .book-cover p {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-style: italic;
+            opacity: 0.95;
+            margin-bottom: 30px;
+        }
+
+        .btn-open {
+            background: linear-gradient(90deg, #ffffff, #ffe4ec);
+            color: var(--blue-royal);
+            border: 3px solid var(--blue-vibrant);
+            padding: 15px 38px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            transition: transform 0.25s, box-shadow 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-open:hover {
+            transform: scale(1.06);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.35);
+        }
+
+        /* PÁGINAS DO ÁLBUM */
+        .album-book {
+            display: none;
+            background: var(--page-bg);
+            border-radius: 18px;
+            box-shadow: 
+                0 20px 50px rgba(190, 24, 93, 0.25),
+                inset 0 0 0 2px #ffc2d4;
+            overflow: hidden;
+            position: relative;
+            animation: fadeInBook 0.6s ease;
+        }
+
+        @keyframes fadeInBook {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Cabeçalho do Álbum */
+        .album-header {
+            background: linear-gradient(90deg, var(--pink-main), var(--blue-vibrant));
+            color: white;
+            padding: 14px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .chapter-pill {
+            background: rgba(255, 255, 255, 0.22);
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        /* Conteúdo da Página */
+        .page {
+            display: none;
+            padding: 28px 26px;
+            min-height: 460px;
+            animation: slidePage 0.4s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes slidePage {
+            from { opacity: 0; transform: translateX(15px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            color: var(--pink-dark);
+            text-align: center;
+            margin-bottom: 6px;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            font-size: 0.88rem;
+            color: var(--blue-royal);
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Moldura estilo Polaroid / Álbum */
+        .photo-frame {
+            background: white;
+            padding: 12px 12px 24px 12px;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            border: 1px solid #f3d1dc;
+            max-width: 340px;
+            margin: 0 auto 20px auto;
+            transform: rotate(-1.2deg);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+
+        .photo-frame:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 4px;
+            background: #ffeef4;
+            display: block;
+        }
+
+        .photo-caption {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.35rem;
+            color: var(--pink-dark);
+            margin-top: 10px;
+        }
+
+        /* Caixas de Texto */
+        .story-box {
+            background: var(--pink-light);
+            border-left: 4px solid var(--pink-main);
+            padding: 18px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 16px;
+            line-height: 1.7;
+            font-size: 0.96rem;
+            color: #333;
+        }
+
+        .feeling-box {
+            background: var(--blue-light);
+            border-left: 4px solid var(--blue-vibrant);
+            padding: 16px 18px;
+            border-radius: 0 12px 12px 0;
+            margin-top: 14px;
+            line-height: 1.65;
+            font-size: 0.95rem;
+            color: #1e3a8a;
+        }
+
+        /* Player de Música Compacto */
+        .music-bar {
+            background: linear-gradient(90deg, #fff0f6, #eff6ff);
+            border: 1.5px solid #f9a8d4;
+            border-radius: 14px;
+            padding: 12px 16px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .music-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--pink-dark);
+        }
+
+        .music-btn {
+            background: var(--pink-main);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+
+        .music-btn:hover {
+            background: var(--pink-dark);
+        }
+
+        .yt-embed-box {
+            display: none;
+            margin-bottom: 18px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+        }
+
+        .yt-embed-box.open {
+            display: block;
+        }
+
+        /* Cards do Capítulo 4 (Sonhos) */
+        .dreams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+            margin-top: 12px;
+        }
+
+        .dream-card {
+            background: white;
+            border: 1.5px solid #fbcfe8;
+            border-radius: 14px;
+            padding: 16px;
+            box-shadow: 0 4px 12px rgba(255, 77, 141, 0.08);
+        }
+
+        .dream-card.blue-accent {
+            border-color: #bfdbfe;
+            background: #f8fafc;
+        }
+
+        .dream-card h4 {
+            color: var(--pink-dark);
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dream-card.blue-accent h4 {
+            color: var(--blue-royal);
+        }
+
+        .dream-card ul {
+            list-style: none;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .dream-card ul li::before {
+            content: "🎀 ";
+            font-size: 0.8rem;
+        }
+
+        .dream-card.blue-accent ul li::before {
+            content: "💠 ";
+            font-size: 0.8rem;
+        }
+
+        /* Contador Final */
+        .counter-box {
+            background: linear-gradient(135deg, var(--pink-main), var(--blue-vibrant));
+            color: white;
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            margin-top: 18px;
+        }
+
+        .counter-numbers {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .time-unit {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 14px;
+            border-radius: 10px;
+            min-width: 70px;
+        }
+
+        .time-unit span {
+            display: block;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        /* Navegação inferior */
+        .album-footer {
+            background: #fff5f8;
+            border-top: 1px solid #ffd6e4;
+            padding: 15px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: var(--blue-vibrant);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background: var(--blue-royal);
+            transform: translateY(-1px);
+        }
+
+        .nav-btn:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+        }
+
+        .nav-btn.pink {
+            background: var(--pink-main);
+        }
+
+        .nav-btn.pink:hover:not(:disabled) {
+            background: var(--pink-dark);
+        }
+
+        .page-indicator {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--pink-dark);
+        }
+
+        @media (max-width: 520px) {
+            .book-cover h1 { font-size: 2.6rem; }
+            .page { padding: 20px 16px; }
+            .photo-frame img { height: 210px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Lacinhos rosas decorativos no fundo -->
+    <div class="bows-container" id="bowsContainer"></div>
+
+    <div class="book-wrapper">
+        
+        <!-- CAPA DO LIVRO (Rosa com Azul) -->
+        <div class="book-cover" id="bookCover">
+            <div class="cover-badge">Edição Especial • Nosso Amor</div>
+            <h1>Dimitri & Maria Eduarda</h1>
+            <p>"Cada página deste álbum guarda um pedaço da nossa história, do meu amor por você e de tudo que ainda vamos construir juntos."</p>
+            <button class="btn-open" onclick="openBook()">
+                <span>Abrir Nosso Álbum</span> 📖✨
+            </button>
+        </div>
+
+        <!-- ÁLBUM INTERATIVO -->
+        <div class="album-book" id="albumBook">
+            <div class="album-header">
+                <span>🎀 Nosso Álbum</span>
+                <span class="chapter-pill" id="chapterLabel">Capítulo 1</span>
+            </div>
+
+            <!-- ==========================================
+                 CAPÍTULO 1: COMO NOS CONHECEMOS
+            =========================================== -->
+            <div class="page active" data-chapter="Capítulo 1 • O Começo">
+                <h2 class="page-title">Como Tudo Começou</h2>
+                <p class="page-subtitle">O dia em que tomei coragem e mudei minha vida</p>
+
+                <!-- Música Capítulo 1 -->
+                <div class="music-bar">
+                    <div class="music-info">
+                        <span>🎵</span>
+                        <span>Nossa Música • Capítulo 1</span>
+                    </div>
+                    <button class="music-btn" onclick="toggleVideo('yt1', this)">▶ Tocar Música</button>
+                </div>
+                <div class="yt-embed-box" id="yt1">
+                    <iframe width="100%" height="180" src="https://www.youtube.com/embed/AwAMEZsQBGI" title="Música Capítulo 1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+
+                <div class="story-box">
+                    <p>Eu lembro amor de quando eu te vi pela primeira vez, eu me apaixonei olhando pra você toda sorridente, brincalhona e já transparecia ser forte e engraçada. Lembro de que eu tava todo vergonhoso, tímido de chegar e falar com você kkkkkkk.</p>
+                    <br>
+                    <p>Lembro quando eu saí da escola já decidido de que eu iria falar com você, saí rápido cedo, 22:45 eu já tava fora da sala louco pra sair da escola kakakakakaka! Quando eu saí já fiquei no meu ponto esperando você aparecer e pronto: lá vem você toda marrenta andando. Eu olhando você chegando perto pensei: <em>“vou fingir que tô em ligação”</em>. E foi assim, fingi, tomei coragem, chamei seu nome <strong>“Ei Maria”</strong> e você <strong>“oi”</strong>. Eu falando que te achava bonitinha e que queria conhecer você melhor, e você <strong>“podemos sim”</strong>. Aí peguei seu Insta kakakakaka, nervoso eu tava mas mesmo assim querendo te conhecer, e ali consegui já dar o primeiro passo.</p>
+                </div>
+
+                <div class="feeling-box">
+                    <strong>O que eu senti ao segurar sua mão:</strong><br>
+                    E aquele momento em que peguei em sua mão... nossa, senti uma paz, alegria e amor verdadeiro. Uma paixão grande por você, é amar você só em segurar suas mãos pequenas lindas. Eu amei kkkk. 💙🎀
+                </div>
+            </div>
+
+            <!-- ==========================================
+                 CAPÍTULO 2 (PÁGINA 1): PRIMEIRO BUQUÊ DE FLORES
+            =========================================== -->
+            <div class="page" data-chapter="Capítulo 2 • Datas Importantes">
+                <h2 class="page-title">O Primeiro Buquê de Flores</h2>
+                <p class="page-subtitle">11 de Junho • Véspera do Dia dos Namorados</p>
+
+                <!-- Música Silvano Salles -->
+                <div class="music-bar">
+                    <div class="music-info">
+                        <span>🌹</span>
+                        <span>Silvano Salles • Trilha desse dia</span>
+                    </div>
+                    <button class="music-btn" onclick="toggleVideo('yt2', this)">▶ Tocar Música</button>
+                </div>
+                <div class="yt-embed-box" id="yt2">
+                    <iframe width="100%" height="180" src="https://www.youtube.com/embed/1LBkkGtRBwc" title="Música Flores" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+
+                <!-- TROQUE O SRC PELA FOTO DAS FLORES -->
+                <div class="photo-frame">
+                    <img src="fotos/flores.jpg" alt="Primeiro buquê de flores rosas" onerror="this.src='https://placehold.co/400x300/ffe4ec/c9184a?text=Foto+do+Primeiro+Buqu%C3%AA+%F0%9F%8C%B9'">
+                    <div class="photo-caption">Suas primeiras flores rosas 💐</div>
+                </div>
+
+                <div class="story-box">
+                    <p>Amor, lembra desse 1º primeiro buquê que te dei? Nossa, esse dia foi o melhor da minha vida e também eu tava cantando essa música do Silvano Salles kakakakaak! Muito nervoso porque nunca fui e nunca fiz uma coisa como aquela, não era de entregar buquê, ainda mais na escola.</p>
+                    <br>
+                    <p>Naquele dia fiquei impressionado comigo mesmo porque, nossa, eu tava tão alegre por tá demonstrando o quanto eu te amava, o quanto eu queria você, amor. Foi um dia incrível e maravilhoso pra mim.</p>
+                </div>
+            </div>
+
+            <!-- ==========================================
+                 CAPÍTULO 2 (PÁGINA 2): ANIVERSÁRIO E URSINHA MEL
+            =========================================== -->
+            <div class="page" data-chapter="Capítulo 2 • Datas Importantes">
+                <h2 class="page-title">Seu Aniversário & A Ursinha Mel</h2>
+                <p class="page-subtitle">01 de Abril de 2026 • O começo de tudo</p>
+
+                <!-- Música Aniversário -->
+                <div class="music-bar">
+                    <div class="music-info">
+                        <span>🧸</span>
+                        <span>Nossa Música • 01/04/2026</span>
+                    </div>
+                    <button class="music-btn" onclick="toggleVideo('yt3', this)">▶ Tocar Música</button>
+                </div>
+                <div class="yt-embed-box" id="yt3">
+                    <iframe width="100%" height="180" src="https://www.youtube.com/embed/kcwHq6PAYYs" title="Música Aniversário" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+
+                <!-- TROQUE O SRC PELA FOTO DA URSINHA MEL / ANIVERSÁRIO -->
+                <div class="photo-frame">
+                    <img src="fotos/ursinha-mel.jpg" alt="Ursinha Mel e presente de aniversário" onerror="this.src='https://placehold.co/400x300/dbeafe/1d4ed8?text=Foto+da+Ursinha+Mel+%F0%9F%A7%B8'">
+                    <div class="photo-caption">Ursinha Mel • 01/04/2026 🎀</div>
+                </div>
+
+                <div class="story-box">
+                    <p>Nossa amor, seu aniversário, onde foi o fruto do começo do que eu estava a fazer por você, onde a gente não tinha nada direito nem dias se conhecendo, e mesmo assim fiz questão de não deixar passar em branco seu aniversário.</p>
+                    <br>
+                    <p>Fui no shopping minutos antes da escola, saindo do trabalho, entregar esse presente e a ursinha Mel pra você kakakakakaakak, eu todo sorridente só pra ver você feliz.</p>
+                </div>
+            </div>
+
+            <!-- ==========================================
+                 CAPÍTULO 2 (PÁGINA 3): RISADAS & VIAGEM PRA BAHIA
+            =========================================== -->
+            <div class="page" data-chapter="Capítulo 2 • Nossas Histórias">
+                <h2 class="page-title">Nossas Risadas & A Distância</h2>
+                <p class="page-subtitle">Onde a gente percebeu que o sentimento era gigante</p>
+
+                <div class="story-box">
+                    <h4 style="color: var(--pink-dark); margin-bottom: 8px;">😂 Nossos Momentos Engraçados</h4>
+                    <p>Era quando eu e você ficava rindo à toa às vezes por nada kakakakakak, quando eu e você dançava juntos, pirraçava um ao outro brincando e tudo, vivendo juntos e sendo engraçados juntos kakakakaakakak.</p>
+                </div>
+
+                <div class="feeling-box">
+                    <h4 style="color: var(--blue-royal); margin-bottom: 8px;">✈️ Nossa História: Sua Viagem pra Bahia</h4>
+                    <p>Eu amei a nossa história de quando foi que você viajou pra Bahia, quando eu vi que mesmo longe eu ainda tava apaixonado por você e tentando te conquistar todos os dias, falando besteira, conversando até na escola kakakakakaakc.</p>
+                    <br>
+                    <p>Mesmo longe era um amor que nem você imaginava, era um amor tão, tão, tão grande que, nossa, já tinha medo de você me deixar sozinho aqui e pensando que se me deixasse eu ia pra Salvador e ficar lá ou ir atrás de você kakakakakakak. Momentos bons demais!</p>
+                </div>
+            </div>
+
+            <!-- ==========================================
+                 CAPÍTULO 3 (PÁGINA 1 de 5): O SORRISO DELA
+            =========================================== -->
+            <div class="page" data-chapter="Capítulo 3 • Página 1 de 5">
+                <h2 class="page-title">O Seu Sorriso</h2>
+                <p class="page-subtitle">O motivo da minha paz todos os dias</p>
+
+                <!-- TROQUE O SRC PELA FOTO DO SORRISO DELA -->
+                <div class="photo-frame">
+                    <img src="fotos/sorriso-dela.jpg" alt="Sorriso lindo da Maria Eduarda" onerror="this.src='https://placehold.co/400x320/ffe4ec/c9184a?text=Foto+do+Sorriso+Dela+%E2%9C%A8'">
+                    <div class="photo-caption">O sorriso mais lindo do mundo ✨</div>
+                </div>
+
+                <div class="story-box" style="text-align: center;">
+                    <p>Você tem o sorriso mais lindo que eu já vi na vida. É esse sorriso que ilumina o meu dia, acalma minha mente e me faz ter certeza de que encontrei a mulher certa pra mim.</p>
+                </div>
+            </div>
+
+            <!-- ==========================================
+                 CAPÍTULO 3 (PÁGINA 2 de 5): O QUANTO ELA É LINDA
+            =========================================== -->
+            <div class="page" data-chapter="Capítulo 3 • Página 2 de 5">
+                <h2 class="page-title">A Sua Beleza Única</h2>
+                <p class="page-subtitle">Perfeita em cada detalhe</p>
+
+                <!-- TROQUE O SRC PELA FOTO DELA -->
+                <div class="photo-frame">
+                    <img src="fotos/ela-linda.jpg" alt="Maria Eduarda linda" onerror="this.src='https://placehold.co/400x320/ffd1df/c9184a?text=Foto+Dela+Linda+%F0%9F%8E%80'">
+                    <div class="photo-caption">Minha princesa 👑🎀</div>
+                </div>
+
+                <div class="story-box" style="text-align: center;">
+                    <p>Não me canso de admirar o quanto você é linda por fora e por dentro. Seu jeito, seu olhar, sua postura forte e doce ao mesmo tempo fazem eu me apaixonar por você de novo todos os dias.</p>
+                </div>
+            </div>
+
+            <!-- ==========================================
+                 CAPÍTULO 3 (PÁGINA 3 de 5): COMO ELA ME FEZ BEM
+            =========================================== -->
+            <div class="page" data-chapter="Capítulo 3 • Página 3 de 5">
+                <h2 class="page-title">O Que Você Despertou em Mim</h2>
+                <p class="page-subtitle">O meu porto seguro</p>
+
+                <!-- TROQUE O SRC PELA FOTO DE VOCÊS DOIS -->
+                <div class="photo-frame">
+                    <img src="fotos/nos-dois-1.jpg" alt="Foto nossa juntos" onerror="this.src='https://placehold.co/400x320/dbeafe/1d4ed8?text=Nossa+Foto+Juntos+%F0%9F%92%99'">
+                    <div class="photo-caption">Eu & Você 💙🎀</div>
+                </div>
+
+                <div class="feeling-box" style="text-align: center;">
+                    <p>Você nem imagina o quanto me mudou para melhor. Foi você quem foi capaz de me fazer sentir feliz de verdade, seguro, alegre, confortável, amado e muito mais responsável por nós dois e pelo nosso futuro.</p>
+                </div>
+            </div>
+
+            <!-- ==========================================
+                 CAPÍTULO 3 (PÁGINA 4 de 5): QUEM EU ERA ANTES DE VOCÊ
+            =========================================== -->
+            <div class="page" data-chapter="Capítulo 3 • Página 4 de 5">
+                <h2 class="page-title">A Transformação</h2>
+                <p class="page-subtitle">Você curou o que havia de difícil em mim</p>
+
+                <!-- TROQUE O SRC POR OUTRA FOTO DE VOCÊS DOIS -->
+                <div class="photo-frame">
+                    <img src="fotos/nos-dois-2.jpg" alt="Foto nossa juntos sorrindo" onerror="this.src='https://placehold.co/400x320/ffe4ec/1d4ed8?text=Nossa+Foto+Juntos+%E2%9D%A4%EF%B8%8F'">
+                    <div class="photo-caption">Minha melhor versão é ao seu lado</div>
+                </div>
+
+                <div class="story-box" style="text-align: center;">
+                    <p>Você me mudou completamente de como eu era antes: estressado, sozinho, solitário, bravo e até maldoso com o mundo. Com o seu carinho e a sua paciência, você desmontou toda aquela armadura e me ensinou a amar.</p>
+                </div>
+            </div>
+
+            <!-- ==========================================
+                 CAPÍTULO 3 (PÁGINA 5 de 5): DO PRETO E BRANCO PRO ROSA
+            =========================================== -->
+            <div class="page" data-chapter="Capítulo 3 • Página 5 de 5">
+                <h2 class="page-title">Você Coloriu o Meu Mundo</h2>
+                <p class="page-subtitle">Do preto e branco para o seu mundinho rosa</p>
+
+                <div class="story-box" style="padding: 26px; font-size: 1.02rem; text-align: center;">
+                    <p>Antes de você chegar, a minha vida parecia toda em <strong>preto e branco</strong>, sem graça e sem sentido. Você chegou e trouxe cor pra tudo — mesmo que essa cor fosse o <strong>rosa</strong>, mesmo que eu tenha entrado de cabeça nesse seu mundinho rosa cheio de lacinhos! 🎀</p>
+                    <br>
+                    <p>Obrigado por transformar meus dias, por cuidar de mim, por me fazer querer ser um homem melhor a cada manhã. Tudo o que você fez na minha vida e por mim eu nunca vou esquecer. Eu te amo demais, Maria Eduarda.</p>
+                </div>
+            </div>
+
+            <!-- ==========================================
+                 CAPÍTULO 4: NOSSOS SONHOS & CONQUISTAS
+            =========================================== -->
+            <div class="page" data-chapter="Capítulo 4 • Nosso Futuro">
+                <h2 class="page-title">Nossos Sonhos & Conquistas</h2>
+                <p class="page-subtitle">Tudo que vamos realizar juntos</p>
+
+                <div class="dreams-grid">
+                    <!-- Garagem -->
+                    <div class="dream-card blue-accent">
+                        <h4>🏎️ Nossa Garagem</h4>
+                        <ul>
+                            <li>Range Rover Evoque Azul</li>
+                            <li>BMW Cinza</li>
+                            <li>Moto Honda Pop 110</li>
+                            <li>Maserati Rosa com painel e bancos rosas e muito glitter ✨</li>
+                            <li>Range Rover Preta</li>
+                        </ul>
+                    </div>
+
+                    <!-- Fazenda & Pets -->
+                    <div class="dream-card">
+                        <h4>🐎 Nossa Fazenda & Bichinhos</h4>
+                        <ul>
+                            <li>Fazenda enorme com uma casa grande e muito gramado</li>
+                            <li>Muitas flores e plantas ao redor</li>
+                            <li>Cavalos e cachorros correndo livres</li>
+                            <li>Gatinho branco com laço rosa 🎀</li>
+                            <li>Gatinho cinza com preto</li>
+                        </ul>
+                    </div>
+
+                    <!-- As Duas Casas -->
+                    <div class="dream-card">
+                        <h4>🏰 Nossas Duas Mansões</h4>
+                        <ul>
+                            <li><strong>Minha Casa:</strong> Grande, imponente e com estilo bem masculino</li>
+                            <li><strong>Sua Casa:</strong> Toda feminina, nas cores rosas que você ama, super chique e cheia de detalhes artesanais</li>
+                        </ul>
+                    </div>
+
+                    <!-- Carreiras -->
+                    <div class="dream-card blue-accent">
+                        <h4>💼 Nossas Carreiras de Sucesso</h4>
+                        <ul>
+                            <li><strong>Você:</strong> Empresária, Psicóloga e Neuropsicóloga cuidando com amor de crianças autistas, além da sua própria empresa de Confeitaria 🧁</li>
+                            <li><strong>Eu:</strong> Empresário e dono de empresas de Tecnologia da Informação e Segurança 💻</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==========================================
+                 CAPÍTULO FINAL: ÚLTIMA PÁGINA DO ÁLBUM
+            =========================================== -->
+            <div class="page" data-chapter="Capítulo Final • Para Sempre">
+                <h2 class="page-title">Nosso Álbum Continua...</h2>
+                <p class="page-subtitle">Essa é apenas a primeira parte da nossa história</p>
+
+                <!-- TROQUE O SRC PELA FOTO FAVORITA DO CASAL -->
+                <div class="photo-frame">
+                    <img src="fotos/favorita-casal.jpg" alt="Nossa foto favorita" onerror="this.src='https://placehold.co/400x300/ffe4ec/c9184a?text=Nossa+Foto+Favorita+%F0%9F%92%91'">
+                    <div class="photo-caption">Para sempre nós dois 💍</div>
+                </div>
+
+                <div class="story-box" style="text-align: center;">
+                    <p>Cada página vazia que vier depois dessa será preenchida com as nossas viagens, as nossas conquistas, as nossas risadas e com o nosso amor crescendo todos os dias. Eu te amo hoje, amanhã e sempre!</p>
+                </div>
+
+                <div class="counter-box">
+                    <div style="font-size: 0.95rem; font-weight: 600;">Juntos desde 16 de Março de 2026 💕</div>
+                    <div class="counter-numbers" id="loveCounter">
+                        <div class="time-unit"><span id="days">0</span>Dias</div>
+                        <div class="time-unit"><span id="hours">0</span>Horas</div>
+                        <div class="time-unit"><span id="minutes">0</span>Min</div>
+                        <div class="time-unit"><span id="seconds">0</span>Seg</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barra de Navegação -->
+            <div class="album-footer">
+                <button class="nav-btn" id="prevBtn" onclick="changePage(-1)" disabled>← Anterior</button>
+                <span class="page-indicator" id="pageIndicator">1 / 11</span>
+                <button class="nav-btn pink" id="nextBtn" onclick="changePage(1)">Próxima →</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Gerar lacinhos rosas flutuando no fundo
+        const bowsContainer = document.getElementById('bowsContainer');
+        const bowCount = 24;
+        for (let i = 0; i < bowCount; i++) {
+            const bow = document.createElement('div');
+            bow.className = 'bow-bg';
+            bow.innerText = '🎀';
+            bow.style.left = Math.random() * 96 + '%';
+            bow.style.top = Math.random() * 96 + '%';
+            bow.style.fontSize = (20 + Math.random() * 20) + 'px';
+            bow.style.animationDelay = (Math.random() * 5) + 's';
+            bow.style.animationDuration = (6 + Math.random() * 5) + 's';
+            bowsContainer.appendChild(bow);
+        }
+
+        // 2. Controle de páginas do álbum
+        let currentPage = 0;
+        const pages = document.querySelectorAll('.page');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const pageIndicator = document.getElementById('pageIndicator');
+        const chapterLabel = document.getElementById('chapterLabel');
+
+        function openBook() {
+            document.getElementById('bookCover').style.display = 'none';
+            document.getElementById('albumBook').style.display = 'block';
+            updatePageDisplay();
+        }
+
+        function changePage(direction) {
+            currentPage += direction;
+            if (currentPage < 0) currentPage = 0;
+            if (currentPage >= pages.length) currentPage = pages.length - 1;
+            updatePageDisplay();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updatePageDisplay() {
+            pages.forEach((page, index) => {
+                page.classList.toggle('active', index === currentPage);
+            });
+
+            prevBtn.disabled = currentPage === 0;
+            nextBtn.disabled = currentPage === pages.length - 1;
+            nextBtn.innerText = currentPage === pages.length - 1 ? 'Fim ❤️' : 'Próxima →';
+            
+            pageIndicator.innerText = `${currentPage + 1} / ${pages.length}`;
+            chapterLabel.innerText = pages[currentPage].getAttribute('data-chapter');
+        }
+
+        // 3. Abrir/Fechar player de música do YouTube
+        function toggleVideo(id, btn) {
+            const box = document.getElementById(id);
+            const isOpen = box.classList.contains('open');
+            
+            // Fecha outros players abertos para não misturar áudio
+            document.querySelectorAll('.yt-embed-box').forEach(el => el.classList.remove('open'));
+            document.querySelectorAll('.music-btn').forEach(b => b.innerText = '▶ Tocar Música');
+
+            if (!isOpen) {
+                box.classList.add('open');
+                btn.innerText = '✖ Fechar Player';
+            }
+        }
+
+        // 4. Contador de tempo juntos (desde 16/03/2026)
+        const startDate = new Date('2026-03-16T00:00:00');
+        function updateCounter() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / 1000 / 60) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                document.getElementById('days').innerText = days;
+                document.getElementById('hours').innerText = hours;
+                document.getElementById('minutes').innerText = minutes;
+                document.getElementById('seconds').innerText = seconds;
+            }
+        }
+        setInterval(updateCounter, 1000);
+        updateCounter();
+    </script>
+</body>
+</html>
