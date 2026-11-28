@@ -215,35 +215,38 @@
             letter-spacing: 0.5px;
         }
 
-        /* Moldura grande para mostrar a imagem inteira sem cortar */
+        /* Moldura normal estilo Polaroid / Álbum */
         .photo-frame {
             background: white;
-            padding: 14px 14px 24px 14px;
-            border-radius: 12px;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
-            border: 1.5px solid #f3d1dc;
-            width: 100%;
-            max-width: 580px;
-            margin: 0 auto 24px auto;
+            padding: 12px 12px 24px 12px;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            border: 1px solid #f3d1dc;
+            max-width: 340px;
+            margin: 0 auto 22px auto;
+            transform: rotate(-1.2deg);
+            transition: transform 0.3s ease;
             text-align: center;
+        }
+
+        .photo-frame:hover {
+            transform: rotate(0deg) scale(1.02);
         }
 
         .photo-frame img {
             width: 100%;
-            height: auto;
-            max-height: none;
-            object-fit: contain;
-            border-radius: 6px;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 4px;
             background: #ffeef4;
             display: block;
-            margin: 0 auto;
         }
 
         .photo-caption {
             font-family: 'Dancing Script', cursive;
-            font-size: 1.5rem;
+            font-size: 1.35rem;
             color: var(--pink-dark);
-            margin-top: 14px;
+            margin-top: 10px;
         }
 
         /* Caixas de Texto */
@@ -446,8 +449,8 @@
 
         @media (max-width: 520px) {
             .book-cover h1 { font-size: 2.6rem; }
-            .page { padding: 18px 12px; }
-            .photo-frame { padding: 10px 10px 20px 10px; max-width: 100%; }
+            .page { padding: 20px 16px; }
+            .photo-frame img { height: 220px; }
         }
     </style>
 </head>
@@ -524,7 +527,7 @@
                 </div>
 
                 <div class="photo-frame">
-                    <img src="flores.jpg.jpeg" alt="Primeiro buquê de flores rosas" onerror="this.src='https://placehold.co/600x800/ffe4ec/c9184a?text=Foto+do+Primeiro+Buqu%C3%AA+%F0%9F%8C%B9'">
+                    <img src="fotos/flores.jpg" alt="Primeiro buquê de flores rosas" onerror="this.src='https://placehold.co/400x300/ffe4ec/c9184a?text=Foto+do+Primeiro+Buqu%C3%AA+%F0%9F%8C%B9'">
                     <div class="photo-caption">Suas primeiras flores rosas 💐</div>
                 </div>
 
@@ -554,7 +557,7 @@
                 </div>
 
                 <div class="photo-frame">
-                    <img src="ursinha-mel.jpg.jpeg" alt="Ursinha Mel e presente de aniversário" onerror="this.src='https://placehold.co/600x800/dbeafe/1d4ed8?text=Foto+da+Ursinha+Mel+%F0%9F%A7%B8'">
+                    <img src="fotos/ursinha-mel.jpg" alt="Ursinha Mel e presente de aniversário" onerror="this.src='https://placehold.co/400x300/dbeafe/1d4ed8?text=Foto+da+Ursinha+Mel+%F0%9F%A7%B8'">
                     <div class="photo-caption">Ursinha Mel • 01/04/2026 🎀</div>
                 </div>
 
@@ -593,7 +596,7 @@
                 <p class="page-subtitle">O motivo da minha paz todos os dias</p>
 
                 <div class="photo-frame">
-                    <img src="sorriso-dela.jpg.jpeg" alt="Sorriso lindo da Maria Eduarda" onerror="this.src='https://placehold.co/600x800/ffe4ec/c9184a?text=Foto+do+Sorriso+Dela+%E2%9C%A8'">
+                    <img src="fotos/sorriso-dela.jpg" alt="Sorriso lindo da Maria Eduarda" onerror="this.src='https://placehold.co/400x320/ffe4ec/c9184a?text=Foto+do+Sorriso+Dela+%E2%9C%A8'">
                     <div class="photo-caption">O sorriso mais lindo do mundo ✨</div>
                 </div>
 
@@ -610,7 +613,7 @@
                 <p class="page-subtitle">Perfeita em cada detalhe</p>
 
                 <div class="photo-frame">
-                    <img src="ela-linda.jpg.jpeg" alt="Maria Eduarda linda" onerror="this.src='https://placehold.co/600x800/ffd1df/c9184a?text=Foto+Dela+Linda+%F0%9F%8E%80'">
+                    <img src="fotos/ela-linda.jpg" alt="Maria Eduarda linda" onerror="this.src='https://placehold.co/400x320/ffd1df/c9184a?text=Foto+Dela+Linda+%F0%9F%8E%80'">
                     <div class="photo-caption">Minha princesa 👑🎀</div>
                 </div>
 
@@ -627,7 +630,7 @@
                 <p class="page-subtitle">O meu porto seguro</p>
 
                 <div class="photo-frame">
-                    <img src="nos-dois-1.jpg.jpeg" alt="Foto nossa juntos" onerror="this.src='https://placehold.co/600x800/dbeafe/1d4ed8?text=Nossa+Foto+Juntos+%F0%9F%92%99'">
+                    <img src="fotos/nos-dois-1.jpg" alt="Foto nossa juntos" onerror="this.src='https://placehold.co/400x320/dbeafe/1d4ed8?text=Nossa+Foto+Juntos+%F0%9F%92%99'">
                     <div class="photo-caption">Eu & Você 💙🎀</div>
                 </div>
 
@@ -644,7 +647,7 @@
                 <p class="page-subtitle">Você curou o que havia de difícil em mim</p>
 
                 <div class="photo-frame">
-                    <img src="nos-dois-2.jpg.jpeg" alt="Foto nossa juntos sorrindo" onerror="this.src='https://placehold.co/600x800/ffe4ec/1d4ed8?text=Nossa+Foto+Juntos+%E2%9D%A4%EF%B8%8F'">
+                    <img src="fotos/nos-dois-2.jpg" alt="Foto nossa juntos sorrindo" onerror="this.src='https://placehold.co/400x320/ffe4ec/1d4ed8?text=Nossa+Foto+Juntos+%E2%9D%A4%EF%B8%8F'">
                     <div class="photo-caption">Minha melhor versão é ao seu lado</div>
                 </div>
 
@@ -727,7 +730,7 @@
                 <p class="page-subtitle">Essa é apenas a primeira parte da nossa história</p>
 
                 <div class="photo-frame">
-                    <img src="favorita-casal.jpg.jpeg" alt="Nossa foto favorita" onerror="this.src='https://placehold.co/600x800/ffe4ec/c9184a?text=Nossa+Foto+Favorita+%F0%9F%92%91'">
+                    <img src="fotos/favorita-casal.jpg" alt="Nossa foto favorita" onerror="this.src='https://placehold.co/400x300/ffe4ec/c9184a?text=Nossa+Foto+Favorita+%F0%9F%92%91'">
                     <div class="photo-caption">Para sempre nós dois 💍</div>
                 </div>
 
