@@ -68,7 +68,7 @@
             position: relative;
             z-index: 2;
             width: 100%;
-            max-width: 760px;
+            max-width: 740px;
             margin: auto;
         }
 
@@ -215,24 +215,23 @@
             letter-spacing: 0.5px;
         }
 
-        /* Moldura grande no formato vertical 9:16 (720 x 1280) */
+        /* Moldura um pouco maior mantendo a proporção natural da foto */
         .photo-frame {
             background: white;
-            padding: 14px 14px 24px 14px;
-            border-radius: 14px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+            padding: 14px 14px 22px 14px;
+            border-radius: 12px;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
             border: 1.5px solid #f3d1dc;
             width: 100%;
-            max-width: 680px;
+            max-width: 480px;
             margin: 0 auto 24px auto;
             text-align: center;
         }
 
         .photo-frame img {
             width: 100%;
-            aspect-ratio: 9 / 16;
             height: auto;
-            max-height: none;
+            max-height: 620px;
             object-fit: contain;
             border-radius: 8px;
             background: #fff5f8;
@@ -242,9 +241,9 @@
 
         .photo-caption {
             font-family: 'Dancing Script', cursive;
-            font-size: 1.55rem;
+            font-size: 1.5rem;
             color: var(--pink-dark);
-            margin-top: 14px;
+            margin-top: 12px;
         }
 
         /* Caixas de Texto */
@@ -447,8 +446,9 @@
 
         @media (max-width: 520px) {
             .book-cover h1 { font-size: 2.6rem; }
-            .page { padding: 18px 10px; }
-            .photo-frame { padding: 10px 10px 20px 10px; max-width: 100%; }
+            .page { padding: 18px 12px; }
+            .photo-frame { padding: 10px 10px 18px 10px; max-width: 100%; }
+            .photo-frame img { max-height: 540px; }
         }
     </style>
 </head>
@@ -525,7 +525,7 @@
                 </div>
 
                 <div class="photo-frame">
-                    <img src="flores.jpg.jpeg" alt="Primeiro buquê de flores rosas" onerror="this.src='https://placehold.co/720x1280/ffe4ec/c9184a?text=Foto+do+Primeiro+Buqu%C3%AA+%F0%9F%8C%B9'">
+                    <img data-photo="flores" src="flores.jpg.jpeg" alt="Primeiro buquê de flores rosas">
                     <div class="photo-caption">Suas primeiras flores rosas 💐</div>
                 </div>
 
@@ -555,7 +555,7 @@
                 </div>
 
                 <div class="photo-frame">
-                    <img src="ursinha-mel.jpg.jpeg" alt="Ursinha Mel e presente de aniversário" onerror="this.src='https://placehold.co/720x1280/dbeafe/1d4ed8?text=Foto+da+Ursinha+Mel+%F0%9F%A7%B8'">
+                    <img data-photo="ursinha-mel" src="ursinha-mel.jpg.jpeg" alt="Ursinha Mel e presente de aniversário">
                     <div class="photo-caption">Ursinha Mel • 01/04/2026 🎀</div>
                 </div>
 
@@ -594,7 +594,7 @@
                 <p class="page-subtitle">O motivo da minha paz todos os dias</p>
 
                 <div class="photo-frame">
-                    <img src="sorriso-dela.jpg.jpeg" alt="Sorriso lindo da Maria Eduarda" onerror="this.src='https://placehold.co/720x1280/ffe4ec/c9184a?text=Foto+do+Sorriso+Dela+%E2%9C%A8'">
+                    <img data-photo="sorriso-dela" src="sorriso-dela.jpg.jpeg" alt="Sorriso lindo da Maria Eduarda">
                     <div class="photo-caption">O sorriso mais lindo do mundo ✨</div>
                 </div>
 
@@ -611,7 +611,7 @@
                 <p class="page-subtitle">Perfeita em cada detalhe</p>
 
                 <div class="photo-frame">
-                    <img src="ela-linda.jpg.jpeg" alt="Maria Eduarda linda" onerror="this.src='https://placehold.co/720x1280/ffd1df/c9184a?text=Foto+Dela+Linda+%F0%9F%8E%80'">
+                    <img data-photo="ela-linda" src="ela-linda.jpg.jpeg" alt="Maria Eduarda linda">
                     <div class="photo-caption">Minha princesa 👑🎀</div>
                 </div>
 
@@ -628,7 +628,7 @@
                 <p class="page-subtitle">O meu porto seguro</p>
 
                 <div class="photo-frame">
-                    <img src="nos-dois-1.jpg.jpeg" alt="Foto nossa juntos" onerror="this.src='https://placehold.co/720x1280/dbeafe/1d4ed8?text=Nossa+Foto+Juntos+%F0%9F%92%99'">
+                    <img data-photo="nos-dois-1" src="nos-dois-1.jpg.jpeg" alt="Foto nossa juntos">
                     <div class="photo-caption">Eu & Você 💙🎀</div>
                 </div>
 
@@ -645,7 +645,7 @@
                 <p class="page-subtitle">Você curou o que havia de difícil em mim</p>
 
                 <div class="photo-frame">
-                    <img src="nos-dois-2.jpg.jpeg" alt="Foto nossa juntos sorrindo" onerror="this.src='https://placehold.co/720x1280/ffe4ec/1d4ed8?text=Nossa+Foto+Juntos+%E2%9D%A4%EF%B8%8F'">
+                    <img data-photo="nos-dois-2" src="nos-dois-2.jpg.jpeg" alt="Foto nossa juntos sorrindo">
                     <div class="photo-caption">Minha melhor versão é ao seu lado</div>
                 </div>
 
@@ -728,7 +728,7 @@
                 <p class="page-subtitle">Essa é apenas a primeira parte da nossa história</p>
 
                 <div class="photo-frame">
-                    <img src="favorita-casal.jpg.jpeg" alt="Nossa foto favorita" onerror="this.src='https://placehold.co/720x1280/ffe4ec/c9184a?text=Nossa+Foto+Favorita+%F0%9F%92%91'">
+                    <img data-photo="favorita-casal" src="favorita-casal.jpg.jpeg" alt="Nossa foto favorita">
                     <div class="photo-caption">Para sempre nós dois 💍</div>
                 </div>
 
@@ -760,6 +760,33 @@
     <script src="https://www.youtube.com/iframe_api"></script>
 
     <script>
+        // 0. Carregamento automático de fotos testando variações de extensão e pasta
+        document.querySelectorAll('img[data-photo]').forEach(img => {
+            const base = img.getAttribute('data-photo');
+            const candidates = [
+                `${base}.jpg.jpeg`,
+                `${base}.jpg`,
+                `${base}.jpeg`,
+                `${base}.JPG`,
+                `${base}.JPEG`,
+                `fotos/${base}.jpg.jpeg`,
+                `fotos/${base}.jpg`,
+                `fotos/${base}.jpeg`
+            ];
+            let idx = 0;
+
+            function tryNext() {
+                if (idx >= candidates.length) {
+                    img.src = `https://placehold.co/600x700/ffe4ec/c9184a?text=${encodeURIComponent(base)}`;
+                    return;
+                }
+                img.src = candidates[idx++];
+            }
+
+            img.onerror = tryNext;
+            tryNext();
+        });
+
         // 1. Gerar lacinhos rosas flutuando no fundo
         const bowsContainer = document.getElementById('bowsContainer');
         for (let i = 0; i < 24; i++) {
