@@ -215,30 +215,25 @@
             letter-spacing: 0.5px;
         }
 
-        /* Moldura grande para mostrar a imagem inteira sem cortar */
+        /* Moldura estilo Polaroid sem cortar a foto inteira */
         .photo-frame {
             background: white;
-            padding: 12px 12px 22px 12px;
+            padding: 14px 14px 24px 14px;
             border-radius: 12px;
             box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
             border: 1.5px solid #f3d1dc;
             width: 100%;
-            max-width: 540px;
+            max-width: 580px;
             margin: 0 auto 24px auto;
-            transition: transform 0.3s ease;
             text-align: center;
-        }
-
-        .photo-frame:hover {
-            transform: scale(1.01);
         }
 
         .photo-frame img {
             width: 100%;
             height: auto;
-            max-height: 78vh;
+            max-height: none;
             object-fit: contain;
-            border-radius: 8px;
+            border-radius: 6px;
             background: #ffeef4;
             display: block;
             margin: 0 auto;
@@ -246,9 +241,9 @@
 
         .photo-caption {
             font-family: 'Dancing Script', cursive;
-            font-size: 1.45rem;
+            font-size: 1.5rem;
             color: var(--pink-dark);
-            margin-top: 12px;
+            margin-top: 14px;
         }
 
         /* Caixas de Texto */
@@ -451,9 +446,8 @@
 
         @media (max-width: 520px) {
             .book-cover h1 { font-size: 2.6rem; }
-            .page { padding: 18px 14px; }
-            .photo-frame { padding: 8px 8px 18px 8px; }
-            .photo-frame img { max-height: 75vh; }
+            .page { padding: 18px 12px; }
+            .photo-frame { padding: 10px 10px 20px 10px; max-width: 100%; }
         }
     </style>
 </head>
