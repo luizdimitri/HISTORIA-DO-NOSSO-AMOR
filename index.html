@@ -215,23 +215,23 @@
             letter-spacing: 0.5px;
         }
 
-        /* Moldura um pouco maior mantendo a proporção natural da foto */
+        /* Moldura reduzida e proporcional mostrando a foto inteira */
         .photo-frame {
             background: white;
-            padding: 14px 14px 22px 14px;
+            padding: 12px 12px 20px 12px;
             border-radius: 12px;
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.13);
             border: 1.5px solid #f3d1dc;
             width: 100%;
-            max-width: 480px;
-            margin: 0 auto 24px auto;
+            max-width: 360px;
+            margin: 0 auto 22px auto;
             text-align: center;
         }
 
         .photo-frame img {
             width: 100%;
             height: auto;
-            max-height: 620px;
+            max-height: 440px;
             object-fit: contain;
             border-radius: 8px;
             background: #fff5f8;
@@ -241,9 +241,9 @@
 
         .photo-caption {
             font-family: 'Dancing Script', cursive;
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             color: var(--pink-dark);
-            margin-top: 12px;
+            margin-top: 10px;
         }
 
         /* Caixas de Texto */
@@ -447,8 +447,8 @@
         @media (max-width: 520px) {
             .book-cover h1 { font-size: 2.6rem; }
             .page { padding: 18px 12px; }
-            .photo-frame { padding: 10px 10px 18px 10px; max-width: 100%; }
-            .photo-frame img { max-height: 540px; }
+            .photo-frame { padding: 10px 10px 16px 10px; max-width: 310px; }
+            .photo-frame img { max-height: 380px; }
         }
     </style>
 </head>
@@ -777,7 +777,7 @@
 
             function tryNext() {
                 if (idx >= candidates.length) {
-                    img.src = `https://placehold.co/600x700/ffe4ec/c9184a?text=${encodeURIComponent(base)}`;
+                    img.src = `https://placehold.co/500x600/ffe4ec/c9184a?text=${encodeURIComponent(base)}`;
                     return;
                 }
                 img.src = candidates[idx++];
